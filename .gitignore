@@ -1,0 +1,19 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 설치·빌드 결과
+node_modules/
+dist/
+*.log
+
+# 수업 안내의 제외 목록
+*.pem
+backend/build/
+backend/.gradle/
+*.class
+.idea/
+.vscode/
+*.iml
+.DS_Store

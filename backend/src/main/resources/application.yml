@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: planner
+  config:
+    import: "optional:file:../.env[.properties]" # 프로젝트 루트의 .env 를 읽음 (없으면 건너뜀)
+  datasource:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:planner}
+    username: ${DB_USER:planner}
+    password: ${DB_PASSWORD:change-me}
+  jpa:
+    hibernate:
+      ddl-auto: update # 엔티티를 보고 테이블 자동 생성/수정 (학습용)
+    open-in-view: false
+
+server:
+  port: 8080
+  address: 127.0.0.1 # 로그인 기능이 없으므로 이 컴퓨터에서만 접속하게 한다
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-flash-lite-latest}

@@ -1,0 +1,12 @@
+# 테스트는 MariaDB 와 Gemini 없이, 메모리 DB(H2)로 돌린다
+spring:
+  datasource:
+    url: jdbc:h2:mem:planner;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+gemini:
+  api-key: ""
+  model: test

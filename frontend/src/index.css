@@ -1,0 +1,114 @@
+/* OMR 답안지: 옅은 종이, 분홍 인쇄선, 컴퓨터용 사인펜의 검정 */
+:root {
+  --paper: #fdf7f7;
+  --sheet: #ffffff;
+  --line: #f0b9c4;
+  --print: #c2335a;
+  --print-soft: #fbe6eb;
+  --marker: #1c1a22;
+  --muted: #6d6470;
+  color: var(--marker);
+  background: var(--paper);
+  font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; word-break: keep-all; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--print); outline-offset: 2px; }
+
+.app { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 24px; }
+.top h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.top p { color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px; align-items: start; }
+
+.dday, .plan { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 6px; }
+.dday { overflow: hidden; }
+
+/* 남은 날 */
+.hero { padding: 28px 24px 26px; background: var(--marker); color: #fff; text-align: center; }
+.hero-name { font-weight: 600; overflow-wrap: anywhere; }
+.hero-count { font-size: clamp(3.25rem, 8vw, 4.5rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.hero-note { color: #d9d3dc; }
+
+/* 일주일 안쪽 시험: 붉은 바탕에 D-Day 가 천천히 점멸 */
+.hero.urgent { background: #b3123f; }
+.hero.urgent .hero-note { color: #ffe3ea; }
+.hero.urgent, .exam .badge.urgent { animation: blink 1.4s ease-in-out 3; } /* 약 4초 깜빡인 뒤 붉은색으로 멈춤 */
+.exam .badge.urgent { border-color: #b3123f; background: #b3123f; color: #fff; }
+@keyframes blink { 50% { background: #5c0a22; } } /* 배경만 바꿔 글자는 늘 또렷하게 */
+
+/* 시험 목록 */
+.exam { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.exam.on { background: var(--print-soft); }
+.exam-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0 12px 16px; border: 0; background: none; text-align: left; }
+.exam-pick strong, .exam-pick small { display: block; overflow-wrap: anywhere; }
+.exam-pick small { color: var(--muted); }
+.badge { flex: none; min-width: 76px; padding: 4px 10px; border: 1.5px solid var(--print); border-radius: 99px; color: var(--print); font-size: 0.875rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.exam.on .badge { background: var(--print); color: #fff; }
+.tools, .confirm { flex: none; display: flex; gap: 2px; padding-right: 8px; }
+.tools button { width: 40px; height: 40px; border: 0; border-radius: 6px; background: none; color: var(--muted); }
+.tools button:hover { background: var(--print-soft); color: var(--print); }
+.confirm button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 0.875rem; }
+.confirm .danger { border-color: var(--print); background: var(--print); color: #fff; }
+
+/* 입력 칸 */
+form label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+form input, form select { width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 6px; background: #fff; font-size: 1rem; font-weight: 400; }
+form input::placeholder { color: #8d8490; }
+.exam-form { display: grid; gap: 14px; padding: 20px 16px; }
+.form-buttons { display: flex; gap: 8px; }
+.form-buttons button { height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 6px; background: #fff; }
+button.primary { flex: 1; height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--print); color: #fff; font-weight: 700; }
+button.primary:hover { background: #a52549; }
+button.primary:disabled { background: #8d8490; cursor: progress; }
+.error { color: #a3123a; font-size: 0.9375rem; font-weight: 600; }
+
+/* 공부 계획 */
+.plan { padding: 24px; }
+.plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
+.plan-head h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.score { color: var(--muted); font-variant-numeric: tabular-nums; }
+.score strong { color: var(--print); font-size: 1.375rem; }
+.plan-form { display: grid; grid-template-columns: 1fr 130px auto; gap: 12px; align-items: end; }
+.hint { grid-column: 1 / -1; color: var(--muted); font-size: 0.875rem; }
+.plan > .error { margin-top: 12px; }
+.notice { margin-top: 16px; padding: 10px 14px; border-radius: 6px; background: var(--print-soft); font-size: 0.9375rem; }
+.empty { margin-top: 20px; color: var(--muted); max-width: 46ch; }
+
+.sheet { margin-top: 20px; border-top: 2px solid var(--print); }
+.day { display: grid; grid-template-columns: 128px 1fr; border-bottom: 1px solid var(--line); }
+.day h3 { padding: 16px 12px; background: var(--print-soft); color: var(--print); font-size: 0.9375rem; font-weight: 700; }
+.day h3 em { display: block; font-style: normal; font-weight: 800; color: var(--marker); }
+.day ul li + li { border-top: 1px dashed var(--line); }
+.task { display: flex; align-items: center; gap: 14px; padding: 12px 8px 12px 16px; cursor: pointer; }
+.task:hover { background: var(--paper); }
+/* 답안 칸: 끝낸 일은 사인펜으로 칠한 것처럼 까맣게 */
+.task input { flex: none; appearance: none; width: 20px; height: 32px; margin: 0; border: 1.5px solid var(--print); border-radius: 50%; background: linear-gradient(var(--marker), var(--marker)) center / 100% 0 no-repeat; transition: background-size 0.18s ease-out; }
+.task input:checked { background-size: 100% 100%; border-color: var(--marker); }
+.task-text { flex: 1; min-width: 0; }
+.task-text strong { display: block; font-weight: 650; }
+.task-text small { color: var(--muted); font-size: 0.875rem; }
+.task.done strong { color: var(--muted); text-decoration: line-through; }
+.task-time { flex: none; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .app { padding: 20px 12px 48px; }
+  .plan { padding: 18px 14px; }
+  .plan-form { grid-template-columns: 1fr; }
+  .day { grid-template-columns: 1fr; }
+  .day h3 { padding: 8px 12px; }
+  .day h3 em { display: inline; margin-left: 8px; }
+  .task { padding-left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
