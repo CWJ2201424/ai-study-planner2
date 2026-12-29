@@ -35,3 +35,9 @@ export function formatDate(text: string, withYear = false): string {
     weekday: 'short',
   });
 }
+
+/** Date 를 'YYYY-MM-DD' 로 바꾼다 (내 컴퓨터 시각 기준) */
+export function toDateText(date: Date): string {
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
